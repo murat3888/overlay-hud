@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>Global HUD</title>
+
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hud {
+  position: absolute;
+  bottom: 0;
+  width: 1080px;
+  height: 260px;
+  background: rgba(0,0,0,0.65);
+  color: white;
+}
+
+/* GLOBAL */
+.global {
+  padding: 10px 20px;
+}
+.global-title {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.bar-bg {
+  width: 100%;
+  height: 18px;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9b5cff, #ff3b3b);
+  transition: width 0.4s ease;
+}
+
+/* ALT */
+.bottom {
+  display: flex;
+  padding: 10px 20px;
+  height: 170px;
+}
+
+.rewards {
+  width: 50%;
+  font-size: 18px;
+}
+.rewards h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+}
+
+.personal {
+  width: 50%;
+  text-align: right;
+}
+.personal .name {
+  font-size: 20px;
+}
+.personal .points {
+  font-size: 36px;
+  color: #9b5cff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hud">
+
+  <div class="global">
+    <div class="global-title" id="globalText">
+      🌍 GLOBAL 0 / 2000
+    </div>
+    <div class="bar-bg">
+      <div class="bar-fill" id="globalBar"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+
+    <div class="rewards">
+      <h3>🎁 GLOBAL ÖDÜLLER</h3>
+      500 → 💬 Chat Etkisi<br>
+      1000 → 🎁 Sandık (Coin)<br>
+      1500 → 🎮 5v5 Turnuva<br>
+      2000 → 👑 Benimle 1 Maç
+    </div>
+
+    <div class="personal">
+      <div class="name">👤 KULLANICI</div>
+      <div class="points" id="personalPoint">0 POINT</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let globalPoint = 0;
+let globalMax = 2000;
+let personalPoint = 0;
+
+function updateGlobal() {
+  let percent = (globalPoint / globalMax) * 100;
+  if (percent > 100) percent = 100;
+  document.getElementById("globalBar").style.width = percent + "%";
+  document.getElementById("globalText").innerText =
+    "🌍 GLOBAL " + globalPoint + " / " + globalMax;
+}
+
+function updatePersonal() {
+  document.getElementById("personalPoint").innerText =
+    personalPoint + " POINT";
+}
+
+window.addGlobal = function(val) {
+  globalPoint += val;
+  updateGlobal();
+}
+
+window.addPersonal = function(val) {
+  personalPoint += val;
+  updatePersonal();
+}
+
+updateGlobal();
+updatePersonal();
+</script>
+
+</body>
+</html>
